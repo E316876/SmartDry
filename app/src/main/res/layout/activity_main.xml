@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:id="@+id/main"
     android:background="@color/smart_bg">
 
     <!-- Action Bar -->
@@ -14,6 +15,8 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/smart_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
         app:title="@string/app_name"
         app:titleTextColor="@color/smart_blue"
         app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
@@ -60,6 +63,8 @@
         android:id="@+id/tabs"
         android:layout_width="match_parent"
         android:layout_height="56dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
         android:background="@color/white"
         app:tabMode="fixed"
         app:tabGravity="fill"

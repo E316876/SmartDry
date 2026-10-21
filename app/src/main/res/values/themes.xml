@@ -8,9 +8,9 @@
         <item name="colorPrimaryVariant">@color/smart_blue</item>
         <item name="colorSecondary">@color/smart_blue</item>
 
-        <item name="android:fontFamily">sans</item>
-        <item name="android:windowBackground">@color/smart_bg</item>
+        <item name="android:fontFamily">sans-serif</item>
 
+        <item name="android:windowBackground">@color/smart_bg</item>
         <item name="android:statusBarColor">@color/smart_bg</item>
         <item name="android:windowLightStatusBar">true</item>
 
