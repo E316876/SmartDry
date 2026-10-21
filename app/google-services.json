@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "244074102326",
+    "project_id": "smartdry-4f1e3",
+    "storage_bucket": "smartdry-4f1e3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:244074102326:android:5587e043070e5ab6c82297",
+        "android_client_info": {
+          "package_name": "com.example.SmartDry"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "244074102326-vd0997bvjg952jq826h604kdd3p0gbsj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.SmartDry",
+            "certificate_hash": "7a376861b53359743cdbc1432992900476784ad8"
+          }
+        },
+        {
+          "client_id": "244074102326-9tbm3f6bleq8dmnfobjt0eguisrcg5f7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBkntLpc5eLzmc_3zJRuD3oqTcTSefonWM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "244074102326-9tbm3f6bleq8dmnfobjt0eguisrcg5f7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

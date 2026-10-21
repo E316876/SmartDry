@@ -1,42 +1,65 @@
 package com.example.SmartDry;
-
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.firebase.ui.auth.AuthUI;
+import com.google.firebase.auth.FirebaseAuth;
+
+import java.util.Arrays;
+import java.util.List;
+
 public class LoginActivity extends AppCompatActivity {
+
+    private final ActivityResultLauncher<Intent> loginLauncher =
+            registerForActivityResult(
+                    new ActivityResultContracts.StartActivityForResult(),
+                    result -> {
+
+                        if (result.getResultCode() == RESULT_OK
+                                && FirebaseAuth.getInstance()
+                                .getCurrentUser() != null) {
+
+                            Intent i = new Intent(
+                                    this, MainActivity.class);
+
+                            startActivity(i);
+                            finish();
+                        }
+                    });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        Button google = findViewById(R.id.btnGoogle);
-        Button x = findViewById(R.id.btnX);
+        Button login = findViewById(R.id.btnGoogle);
 
-        google.setOnClickListener(new View.OnClickListener() {
+        login.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                mostrarPendiente();
-            }
-        });
-
-        x.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                mostrarPendiente();
+                iniciarSesion();
             }
         });
     }
 
-    private void mostrarPendiente() {
-        Toast.makeText(
-                this,
-                R.string.login_pending,
-                Toast.LENGTH_SHORT
-        ).show();
+    private void iniciarSesion() {
+
+        List<AuthUI.IdpConfig> providers = Arrays.asList(
+                new AuthUI.IdpConfig.EmailBuilder().build(),
+                new AuthUI.IdpConfig.GoogleBuilder().build()
+        );
+
+        Intent intent = AuthUI.getInstance()
+                .createSignInIntentBuilder()
+                .setAvailableProviders(providers)
+                .build();
+
+        loginLauncher.launch(intent);
     }
 }

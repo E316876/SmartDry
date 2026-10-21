@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.example.SmartDry" />
+                  <option name="mobileSdkAppId" value="1:244074102326:android:5587e043070e5ab6c82297" />
+                  <option name="projectId" value="smartdry-4f1e3" />
+                  <option name="projectNumber" value="244074102326" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
