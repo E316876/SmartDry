@@ -1,9 +1,19 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.SmartDry" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.SmartDry"
+        parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <item name="colorPrimary">@color/smart_blue</item>
+        <item name="colorPrimaryVariant">@color/smart_blue</item>
+        <item name="colorSecondary">@color/smart_blue</item>
+
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/smart_bg</item>
+
+        <item name="android:statusBarColor">@color/smart_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+
     </style>
 
-    <style name="Theme.SmartDry" parent="Base.Theme.SmartDry" />
 </resources>

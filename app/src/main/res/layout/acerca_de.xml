@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@color/white">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="SmartDry"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="@color/smart_blue"
+        android:gravity="center"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Sistema IoT para un tendedero inteligente"
+        android:textSize="16sp"
+        android:textColor="@color/smart_text"
+        android:gravity="center"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Aplicación Android para la monitorización y control de un tendedero inteligente mediante ESP32."
+        android:textColor="@color/smart_text"
+        android:textSize="14sp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Versión: 1.0\nPlataforma: Android\nDispositivo: ESP32"
+        android:textColor="@color/smart_gray"
+        android:textSize="13sp"/>
+
+</LinearLayout>

@@ -1,3 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SmartDry</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">SmartDry</string>
+    <string name="welcome_subtitle">Tu tendedero inteligente</string>
+    <string name="welcome_description">Controla tu tendedero desde cualquier lugar</string>
+    <string name="btn_comenzar">Comenzar</string>
+
+    <!-- Login -->
+    <string name="login_title">Bienvenido</string>
+    <string name="login_description">Inicia sesión para acceder a SmartDry</string>
+    <string name="login_google">Continuar con Google</string>
+    <string name="login_x">Continuar con X</string>
+    <string name="login_pending">Autenticación pendiente de implementar</string>
+
+    <!-- Tabs -->
+    <string name="tab_datos">Datos</string>
+    <string name="tab_control">Control</string>
+    <string name="tab_perfil">Perfil</string>
+
+    <!-- Main -->
+    <string name="estado_esp32">ESP32 no conectado</string>
+    <string name="accion_rapida">Acción rápida</string>
+
+    <!-- Acerca de -->
+    <string name="acerca_de">Acerca de...</string>
 </resources>
