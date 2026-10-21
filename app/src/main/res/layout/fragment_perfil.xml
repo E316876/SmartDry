@@ -69,6 +69,21 @@
                 android:text="@string/perfil_email"
                 android:textSize="13sp"
                 android:textColor="#8899B1"/>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botonEditarPerfil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="Editar perfil"
+                android:textAllCaps="false"
+                android:backgroundTint="@color/smart_blue" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botonCambiarPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Restablecer contraseña"
+                android:textAllCaps="false" />
 
         </LinearLayout>
 

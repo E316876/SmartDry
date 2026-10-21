@@ -5,7 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-
+import android.widget.Button;
 import androidx.annotation.NonNull;
 import androidx.collection.LruCache;
 import androidx.recyclerview.widget.RecyclerView;
@@ -76,13 +76,31 @@ public class AdaptadorPerchas extends
             int position,
             @NonNull Percha percha) {
 
-        // Obtener el ID real del documento Firestore
+        // Obtener el ID real del documento
         String idDocumento =
                 getSnapshots().getSnapshot(position).getId();
 
+        // Mostrar datos
         holder.personaliza(percha, idDocumento, lectorImagenes);
-    }
 
+        // Botón Editar
+        holder.botonEditarPercha.setOnClickListener(v -> {
+
+            if (listener != null) {
+                listener.onClick(idDocumento, percha);
+            }
+
+        });
+
+        // Botón Eliminar
+        holder.botonEliminarPercha.setOnClickListener(v -> {
+
+            if (deleteListener != null) {
+                deleteListener.onDelete(idDocumento);
+            }
+
+        });
+    }
     // ViewHolder: elementos de una tarjeta
     public static class ViewHolder
             extends RecyclerView.ViewHolder {
@@ -91,7 +109,8 @@ public class AdaptadorPerchas extends
         private final TextView textIdPercha;
         private final TextView textNombrePrenda;
         private final TextView textEstadoPercha;
-
+        private final Button botonEditarPercha;
+        private final Button botonEliminarPercha;
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
 
@@ -106,6 +125,12 @@ public class AdaptadorPerchas extends
 
             textEstadoPercha =
                     itemView.findViewById(R.id.textEstadoPercha);
+
+            botonEditarPercha =
+                    itemView.findViewById(R.id.botonEditarPercha);
+            botonEliminarPercha =
+                    itemView.findViewById(R.id.botonEliminarPercha);
+
         }
 
         // Personalizar la tarjeta con datos de Firestore
@@ -121,9 +146,13 @@ public class AdaptadorPerchas extends
                 id = idDocumento;
             }
 
-            String numero = id.replace("percha", "");
-            textIdPercha.setText("Percha " + numero);
 
+
+            if (id == null || id.isEmpty()) {
+                id = "Percha sin nombre";
+            }
+
+            textIdPercha.setText(id);
             // 2. Nombre de la prenda
             String nombre = percha.getNombre();
 
@@ -190,5 +219,26 @@ public class AdaptadorPerchas extends
         super.onError(e);
 
         Log.e("SmartDry", "Error al leer Firestore", e);
+    }
+    // Escuchador para pulsar una percha
+    public interface OnPerchaClickListener {
+        void onClick(String idDocumento, Percha percha);
+    }
+
+    private OnPerchaClickListener listener;
+
+    public void setOnPerchaClickListener(
+            OnPerchaClickListener listener) {
+        this.listener = listener;
+    }
+    public interface OnPerchaDeleteListener {
+        void onDelete(String idDocumento);
+    }
+
+    private OnPerchaDeleteListener deleteListener;
+
+    public void setOnPerchaDeleteListener(
+            OnPerchaDeleteListener listener) {
+        this.deleteListener = listener;
     }
 }

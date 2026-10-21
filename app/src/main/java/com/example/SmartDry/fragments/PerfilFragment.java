@@ -1,12 +1,17 @@
 package com.example.SmartDry.fragments;
 
+
+import android.app.AlertDialog;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,71 +26,255 @@ import com.android.volley.toolbox.Volley;
 import com.example.SmartDry.R;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.UserInfo;
+import com.google.firebase.auth.UserProfileChangeRequest;
 
 public class PerfilFragment extends Fragment {
 
     private NetworkImageView fotoUsuario;
     private TextView nombreUsuario, correoUsuario;
+    private ImageLoader lectorImagenes;
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState) {
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
 
         View view = inflater.inflate(
                 R.layout.fragment_perfil, container, false);
 
-        // Obtener los elementos del layout
         fotoUsuario = view.findViewById(R.id.fotoUsuario);
         nombreUsuario = view.findViewById(R.id.nombreUsuario);
         correoUsuario = view.findViewById(R.id.correoUsuario);
 
-        // Obtener el usuario autenticado
-        FirebaseUser usuario =
-                FirebaseAuth.getInstance().getCurrentUser();
+        Button botonEditar =
+                view.findViewById(R.id.botonEditarPerfil);
 
-        // Inicialización Volley (código de la guía)
+        Button botonPassword =
+                view.findViewById(R.id.botonCambiarPassword);
+
+        // Inicializar Volley para mostrar la foto
         RequestQueue colaPeticiones =
                 Volley.newRequestQueue(requireContext());
 
-        ImageLoader lectorImagenes = new ImageLoader(
+        lectorImagenes = new ImageLoader(
                 colaPeticiones,
                 new ImageLoader.ImageCache() {
 
                     private final LruCache<String, Bitmap> cache =
-                            new LruCache<String, Bitmap>(10);
+                            new LruCache<>(10);
 
+                    @Override
                     public void putBitmap(String url, Bitmap bitmap) {
                         cache.put(url, bitmap);
                     }
 
+                    @Override
                     public Bitmap getBitmap(String url) {
                         return cache.get(url);
                     }
                 });
 
+        // Mostrar los datos actuales
+        mostrarUsuario();
+
+        // Editar nombre
+        botonEditar.setOnClickListener(v ->
+                mostrarDialogoEditarPerfil());
+
+        // Mostrar esta opción solo si tiene contraseña Firebase
+        FirebaseUser usuario =
+                FirebaseAuth.getInstance().getCurrentUser();
+
+        boolean tienePassword = false;
+
         if (usuario != null) {
-
-            // Visualizar nombre
-            String nombre = usuario.getDisplayName();
-
-            nombreUsuario.setText(
-                    nombre != null && !nombre.isEmpty()
-                            ? nombre : "Usuario SmartDry");
-
-            // Visualizar correo
-            correoUsuario.setText(usuario.getEmail());
-
-            // Visualizar fotografía de usuario
-            Uri urlImagen = usuario.getPhotoUrl();
-
-            if (urlImagen != null) {
-                fotoUsuario.setImageUrl(
-                        urlImagen.toString(), lectorImagenes);
+            for (UserInfo proveedor : usuario.getProviderData()) {
+                if ("password".equals(proveedor.getProviderId())) {
+                    tienePassword = true;
+                    break;
+                }
             }
         }
 
+        botonPassword.setVisibility(
+                tienePassword ? View.VISIBLE : View.GONE);
+
+        botonPassword.setOnClickListener(v ->
+                confirmarRestablecerPassword());
+
         return view;
+    }
+
+    // Mostrar datos de Firebase Authentication
+    private void mostrarUsuario() {
+
+        FirebaseUser usuario =
+                FirebaseAuth.getInstance().getCurrentUser();
+
+        if (usuario == null) {
+            nombreUsuario.setText("Usuario no identificado");
+            correoUsuario.setText("");
+            return;
+        }
+
+        String nombre = usuario.getDisplayName();
+
+        if (nombre == null || nombre.trim().isEmpty()) {
+            nombre = "Usuario SmartDry";
+        }
+
+        nombreUsuario.setText(nombre);
+        correoUsuario.setText(
+                usuario.getEmail() != null
+                        ? usuario.getEmail() : "");
+
+        Uri urlImagen = usuario.getPhotoUrl();
+
+        if (urlImagen != null) {
+            fotoUsuario.setImageUrl(
+                    urlImagen.toString(), lectorImagenes);
+        } else {
+            fotoUsuario.setImageUrl("", lectorImagenes);
+        }
+    }
+
+    // Abrir ventana de edición
+    private void mostrarDialogoEditarPerfil() {
+
+        FirebaseUser usuario =
+                FirebaseAuth.getInstance().getCurrentUser();
+
+        if (usuario == null) {
+            Toast.makeText(
+                    requireContext(),
+                    "No hay usuario autenticado",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        EditText editNombre = new EditText(requireContext());
+        editNombre.setHint("Nombre de usuario");
+        editNombre.setSingleLine(true);
+        editNombre.setText(usuario.getDisplayName());
+
+        int padding = (int) (24 *
+                getResources().getDisplayMetrics().density);
+
+        android.widget.LinearLayout layout =
+                new android.widget.LinearLayout(requireContext());
+
+        layout.setOrientation(
+                android.widget.LinearLayout.VERTICAL);
+
+        layout.setPadding(padding, 12, padding, 0);
+        layout.addView(editNombre);
+
+        AlertDialog dialog =
+                new AlertDialog.Builder(requireContext())
+                        .setTitle("Editar perfil")
+                        .setView(layout)
+                        .setNegativeButton("Cancelar", null)
+                        .setPositiveButton("Guardar", null)
+                        .create();
+
+        dialog.setOnShowListener(ignored -> {
+
+            Button guardar =
+                    dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+
+            guardar.setOnClickListener(v -> {
+
+                String nuevoNombre =
+                        editNombre.getText().toString().trim();
+
+                if (nuevoNombre.isEmpty()) {
+                    editNombre.setError("Introduce tu nombre");
+                    return;
+                }
+
+                guardar.setEnabled(false);
+
+                // Actualizar Firebase Authentication
+                UserProfileChangeRequest cambios =
+                        new UserProfileChangeRequest.Builder()
+                                .setDisplayName(nuevoNombre)
+                                .build();
+
+                usuario.updateProfile(cambios)
+                        .addOnSuccessListener(unused -> {
+
+                            if (isAdded()) {
+                                mostrarUsuario();
+
+                                Toast.makeText(
+                                        requireContext(),
+                                        "Perfil actualizado",
+                                        Toast.LENGTH_SHORT).show();
+                            }
+
+                            dialog.dismiss();
+                        })
+                        .addOnFailureListener(e -> {
+
+                            guardar.setEnabled(true);
+
+                            if (isAdded()) {
+                                Toast.makeText(
+                                        requireContext(),
+                                        "Error: " + e.getMessage(),
+                                        Toast.LENGTH_LONG).show();
+                            }
+                        });
+            });
+        });
+
+        dialog.show();
+    }
+
+    // Confirmar el envío de un correo de restablecimiento
+    private void confirmarRestablecerPassword() {
+
+        FirebaseUser usuario =
+                FirebaseAuth.getInstance().getCurrentUser();
+
+        if (usuario == null || usuario.getEmail() == null) {
+            return;
+        }
+
+        String correo = usuario.getEmail();
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Restablecer contraseña")
+                .setMessage(
+                        "¿Enviar un enlace de restablecimiento a "
+                                + correo + "?")
+                .setNegativeButton("Cancelar", null)
+                .setPositiveButton("Enviar", (dialog, which) -> {
+
+                    FirebaseAuth.getInstance()
+                            .sendPasswordResetEmail(correo)
+                            .addOnSuccessListener(unused -> {
+
+                                if (isAdded()) {
+                                    Toast.makeText(
+                                            requireContext(),
+                                            "Correo enviado",
+                                            Toast.LENGTH_LONG).show();
+                                }
+                            })
+                            .addOnFailureListener(e -> {
+
+                                if (isAdded()) {
+                                    Toast.makeText(
+                                            requireContext(),
+                                            "Error: " + e.getMessage(),
+                                            Toast.LENGTH_LONG).show();
+                                }
+                            });
+                })
+                .show();
     }
 }

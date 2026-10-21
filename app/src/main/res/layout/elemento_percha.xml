@@ -64,7 +64,33 @@
                 android:textColor="#94A3B8" />
 
         </LinearLayout>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:orientation="vertical">
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botonEditarPercha"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Editar"
+                android:textAllCaps="false"
+                android:textSize="12sp"
+                android:backgroundTint="@color/smart_blue" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botonEliminarPercha"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Eliminar"
+                android:textAllCaps="false"
+                android:textSize="12sp"
+                android:backgroundTint="#DC4646" />
+
+        </LinearLayout>
     </LinearLayout>
+
 
 </com.google.android.material.card.MaterialCardView>

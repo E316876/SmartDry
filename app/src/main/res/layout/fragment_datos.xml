@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:background="@color/smart_bg"
     android:padding="20dp">
@@ -24,6 +24,18 @@
         android:text="Consulta la ropa de tus perchas"
         android:textSize="14sp"
         android:textColor="#94A3B8" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/botonAnadirPercha"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="＋ Añadir percha"
+        android:textAllCaps="false"
+        android:textSize="15sp"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@color/smart_blue"
+        app:cornerRadius="14dp" />
 
     <!-- Lista de perchas -->
     <androidx.recyclerview.widget.RecyclerView
