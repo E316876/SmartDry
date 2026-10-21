@@ -8,6 +8,17 @@
     android:padding="28dp"
     android:background="@color/smart_bg">
 
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_gravity="center"
+        android:layout_marginBottom="24dp"
+        android:src="@drawable/logo"
+        android:scaleType="fitCenter"
+        android:contentDescription="Logo SmartDry"/>
+
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

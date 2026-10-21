@@ -1,4 +1,4 @@
-package com.example.SmartDry;
+package com.example.SmartDry.fragments;
 
 
 import android.os.Bundle;
@@ -8,7 +8,9 @@ import android.view.ViewGroup;
 
 import androidx.fragment.app.Fragment;
 
-public class ControlFragment extends Fragment {
+import com.example.SmartDry.R;
+
+public class DatosFragment extends Fragment {
 
     @Override
     public View onCreateView(
@@ -17,9 +19,8 @@ public class ControlFragment extends Fragment {
             Bundle savedInstanceState) {
 
         return inflater.inflate(
-                R.layout.fragment_control,
+                R.layout.fragment_datos,
                 container,
                 false);
     }
 }
-

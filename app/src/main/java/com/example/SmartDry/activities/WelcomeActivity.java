@@ -1,4 +1,4 @@
-package com.example.SmartDry;
+package com.example.SmartDry.activities;
 
 
 import android.content.Intent;
@@ -7,6 +7,8 @@ import android.view.View;
 import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.SmartDry.R;
 
 public class WelcomeActivity extends AppCompatActivity {
 

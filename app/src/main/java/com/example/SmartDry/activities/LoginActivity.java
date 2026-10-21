@@ -1,4 +1,4 @@
-package com.example.SmartDry;
+package com.example.SmartDry.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -8,6 +8,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.SmartDry.R;
 import com.firebase.ui.auth.AuthUI;
 import com.google.firebase.auth.FirebaseAuth;
 

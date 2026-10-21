@@ -1,7 +1,9 @@
-package com.example.SmartDry;
+package com.example.SmartDry.activities;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.SmartDry.R;
 
 public class AcercaDeActivity extends AppCompatActivity {
 
