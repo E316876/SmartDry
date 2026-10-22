@@ -26,4 +26,9 @@
 
     <!-- Acerca de -->
     <string name="acerca_de">Acerca de...</string>
+
+    <string name="facebook_application_id" translatable="false">1085036064156072</string>
+    <string name="facebook_login_protocol_scheme" translatable="false">fb1085036064156072</string>
+    <string name="facebook_client_token" translatable="false">0cdb8f4bd10662eccac476fbdf4efa66</string>
+
 </resources>
