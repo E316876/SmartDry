@@ -54,8 +54,20 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
     implementation("com.firebaseui:firebase-ui-auth:9.1.1")
     implementation("com.facebook.android:facebook-login:18.0.3")
+//    implementation("com.github.bumptech.glide:glide:4.16.0")
+    implementation("com.android.volley:volley:1.2.1")
 
+// Firestore
+    implementation("com.google.firebase:firebase-firestore")
 
+// RecyclerView
+    implementation("androidx.recyclerview:recyclerview:1.4.0")
+
+// 老师 U2 教案的 FirestoreRecyclerAdapter
+    implementation("com.firebaseui:firebase-ui-firestore:9.1.1")
+
+// 老师 Firebase 头像练习使用的图片加载库
+    implementation("com.android.volley:volley:1.2.1")
 
 
 }

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="0dp"
+    app:cardBackgroundColor="@android:color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="14dp">
+
+        <!-- Imagen de la prenda -->
+        <com.android.volley.toolbox.NetworkImageView
+            android:id="@+id/imagenPercha"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:scaleType="centerCrop"
+            android:contentDescription="Imagen de la percha" />
+
+        <!-- Información -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:orientation="vertical">
+
+            <!-- ID de la percha -->
+            <TextView
+                android:id="@+id/textIdPercha"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Percha 001"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#243653" />
+
+            <!-- Nombre de la prenda -->
+            <TextView
+                android:id="@+id/textNombrePrenda"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Sin prenda"
+                android:textSize="14sp"
+                android:textColor="#94A3B8" />
+
+            <!-- Estado -->
+            <TextView
+                android:id="@+id/textEstadoPercha"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="● Vacía"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="#94A3B8" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

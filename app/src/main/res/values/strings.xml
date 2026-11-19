@@ -30,5 +30,16 @@
     <string name="facebook_application_id" translatable="false">1085036064156072</string>
     <string name="facebook_login_protocol_scheme" translatable="false">fb1085036064156072</string>
     <string name="facebook_client_token" translatable="false">0cdb8f4bd10662eccac476fbdf4efa66</string>
-
+    <!-- Perfil -->
+    <string name="perfil_titulo">Mi perfil</string>
+    <string name="perfil_subtitulo">Tu cuenta y tus datos</string>
+    <string name="perfil_usuario">Usuario SmartDry</string>
+    <string name="perfil_email">usuario@correo.com</string>
+    <!-- Control -->
+    <string name="control_titulo">Control remoto</string>
+    <string name="control_subtitulo">Sube y baja tu tendedero</string>
+    <string name="estado_actual">ESTADO ACTUAL</string>
+    <string name="temperatura">TEMPERATURA</string>
+    <string name="humedad">HUMEDAD</string>
+    <string name="control_ayuda">Pulsa para encender o apagar</string>
 </resources>
