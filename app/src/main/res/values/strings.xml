@@ -11,7 +11,7 @@
     <!-- Login -->
     <string name="login_title">Bienvenido</string>
     <string name="login_description">Inicia sesión para acceder a SmartDry</string>
-    <string name="login_google">Continuar con Google</string>
+    <string name="login_google">Iniciar sesión</string>
     <string name="login_x">Continuar con X</string>
     <string name="login_pending">Autenticación pendiente de implementar</string>
 
