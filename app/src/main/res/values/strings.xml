@@ -16,7 +16,7 @@
     <string name="login_pending">Autenticación pendiente de implementar</string>
 
     <!-- Tabs -->
-    <string name="tab_datos">Datos</string>
+    <string name="tab_datos">Perchas</string>
     <string name="tab_control">Control</string>
     <string name="tab_perfil">Perfil</string>
 
