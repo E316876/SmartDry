@@ -179,16 +179,21 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/botonPower"
                 android:layout_width="180dp"
                 android:layout_height="180dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
                 android:backgroundTint="@color/smart_blue"
                 android:text="⏻&#10;&#10;ON / OFF"
                 android:textAllCaps="false"
                 android:textColor="@android:color/white"
                 android:textSize="24sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                app:cornerRadius="90dp" />
 
             <TextView
                 android:id="@+id/textAyuda"
