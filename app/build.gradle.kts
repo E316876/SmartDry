@@ -68,6 +68,7 @@ dependencies {
 
 // 老师 Firebase 头像练习使用的图片加载库
     implementation("com.android.volley:volley:1.2.1")
+    implementation("org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5")
 
 
 }
