@@ -4,7 +4,6 @@ package com.example.SmartDry.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
 
@@ -15,8 +14,12 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.SmartDry.R;
+import com.facebook.login.LoginBehavior;
+import com.facebook.login.LoginManager;
 import com.firebase.ui.auth.AuthUI;
 import com.firebase.ui.auth.IdpResponse;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -36,9 +39,8 @@ public class LoginActivity extends AppCompatActivity {
                         @Override
                         public void onActivityResult(ActivityResult result) {
 
-                            Log.e(TAG, "FirebaseUI ha terminado");
-                            Log.e(TAG, "ResultCode: " +
-                                    result.getResultCode());
+                            // MODIFICADO: Un resultado correcto no es un error.
+                            Log.d(TAG, "Resultado de FirebaseUI: " + result.getResultCode());
 
                             IdpResponse response =
                                     IdpResponse.fromResultIntent(
@@ -52,8 +54,7 @@ public class LoginActivity extends AppCompatActivity {
                                     && user != null) {
 
                                 // Inicio de sesion correcto
-                                Log.e(TAG, "Login correcto");
-                                Log.e(TAG, "UID: " + user.getUid());
+                                Log.d(TAG, "Login correcto");
 
                                 Toast.makeText(
                                         LoginActivity.this,
@@ -120,22 +121,36 @@ public class LoginActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_login);
 
-        Log.e(TAG, "LoginActivity onCreate");
-
         Button login = findViewById(R.id.btnGoogle);
-
-        login.setOnClickListener(new View.OnClickListener() {
-
-            @Override
-            public void onClick(View v) {
-                iniciarSesion();
-            }
+        // MODIFICADO: FirebaseUI 9.1.1 usa GoogleSignIn para el botón de Google.
+        login.setOnClickListener(v -> {
+            login.setEnabled(false);
+            // NUEVO: Olvida la cuenta anterior sin revocar permisos ni cerrar Firebase.
+            GoogleSignIn.getClient(this, GoogleSignInOptions.DEFAULT_SIGN_IN)
+                    .signOut()
+                    .addOnCompleteListener(this, tarea -> {
+                        login.setEnabled(true);
+                        if (!tarea.isSuccessful()) {
+                            Log.w(TAG, "No se pudo borrar la selección de Google", tarea.getException());
+                        }
+                        iniciarSesion();
+                    });
         });
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // NUEVO: Recupera el botón si se interrumpió la preparación al salir de la app.
+        findViewById(R.id.btnGoogle).setEnabled(true);
     }
 
     private void iniciarSesion() {
 
-        Log.e(TAG, "Iniciando FirebaseUI");
+        // NUEVO: Usar la autorización web sin abrir la aplicación de Facebook.
+        LoginManager.getInstance().setLoginBehavior(LoginBehavior.WEB_ONLY);
+
+        Log.d(TAG, "Iniciando FirebaseUI");
 
         List<AuthUI.IdpConfig> providers = Arrays.asList(
                 new AuthUI.IdpConfig.EmailBuilder().build(),
@@ -146,6 +161,8 @@ public class LoginActivity extends AppCompatActivity {
         Intent intent = AuthUI.getInstance()
                 .createSignInIntentBuilder()
                 .setAvailableProviders(providers)
+                // MODIFICADO: Muestra los proveedores sin recuperar ni guardar credenciales automáticamente.
+                .setCredentialManagerEnabled(false)
                 .build();
 
         loginLauncher.launch(intent);

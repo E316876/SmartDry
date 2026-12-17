@@ -24,6 +24,10 @@ import com.android.volley.toolbox.NetworkImageView;
 import com.android.volley.toolbox.Volley;
 
 import com.example.SmartDry.R;
+import com.example.SmartDry.Usuarios;
+import com.example.SmartDry.activities.MainActivity;
+import com.google.firebase.firestore.SetOptions;
+import java.util.Collections;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserInfo;
@@ -108,6 +112,17 @@ public class PerfilFragment extends Fragment {
         return view;
     }
 
+    // NUEVO: Mostrar los cambios del administrador sin modificar la cuenta de Auth.
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        MainActivity actividad = (MainActivity) requireActivity();
+        actividad.getNombrePerfil().observe(getViewLifecycleOwner(), nombre -> {
+            if (nombre != null && !nombre.trim().isEmpty()) nombreUsuario.setText(nombre);
+            else mostrarUsuario();
+        });
+    }
+
     // Mostrar datos de Firebase Authentication
     private void mostrarUsuario() {
 
@@ -158,7 +173,8 @@ public class PerfilFragment extends Fragment {
         EditText editNombre = new EditText(requireContext());
         editNombre.setHint("Nombre de usuario");
         editNombre.setSingleLine(true);
-        editNombre.setText(usuario.getDisplayName());
+        // MODIFICADO: Editar el nombre visible, incluido el guardado en Firestore.
+        editNombre.setText(nombreUsuario.getText());
 
         int padding = (int) (24 *
                 getResources().getDisplayMetrics().density);
@@ -190,8 +206,8 @@ public class PerfilFragment extends Fragment {
                 String nuevoNombre =
                         editNombre.getText().toString().trim();
 
-                if (nuevoNombre.isEmpty()) {
-                    editNombre.setError("Introduce tu nombre");
+                if (nuevoNombre.isEmpty() || nuevoNombre.length() > 128) {
+                    editNombre.setError(getString(R.string.nombre_invalido));
                     return;
                 }
 
@@ -204,6 +220,9 @@ public class PerfilFragment extends Fragment {
                                 .build();
 
                 usuario.updateProfile(cambios)
+                        // NUEVO: Conservar rol y los demás campos al guardar el nombre.
+                        .onSuccessTask(ok -> Usuarios.documentoUsuario(usuario).set(
+                                Collections.singletonMap("displayName", nuevoNombre), SetOptions.merge()))
                         .addOnSuccessListener(unused -> {
 
                             if (isAdded()) {

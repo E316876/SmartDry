@@ -42,4 +42,8 @@
     <string name="temperatura">TEMPERATURA</string>
     <string name="humedad">HUMEDAD</string>
     <string name="control_ayuda">Pulsa para encender o apagar</string>
+    <!-- NUEVO: Gestión de perfiles de Firestore. -->
+    <string name="gestionar_usuarios">Gestionar usuarios</string>
+    <string name="perfil_error">No se pudo acceder al perfil de Firestore</string>
+    <string name="nombre_invalido">Introduce un nombre de 1 a 128 caracteres</string>
 </resources>

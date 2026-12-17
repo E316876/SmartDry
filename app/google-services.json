@@ -41,6 +41,43 @@
           ]
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:244074102326:android:4545f0cd22ef09efc82297",
+        "android_client_info": {
+          "package_name": "com.example.storagechen"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "244074102326-c9rk3bja7o315cf7icqged2mnvt7t0mq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.storagechen",
+            "certificate_hash": "7a376861b53359743cdbc1432992900476784ad8"
+          }
+        },
+        {
+          "client_id": "244074102326-9tbm3f6bleq8dmnfobjt0eguisrcg5f7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBkntLpc5eLzmc_3zJRuD3oqTcTSefonWM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "244074102326-9tbm3f6bleq8dmnfobjt0eguisrcg5f7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
     }
   ],
   "configuration_version": "1"

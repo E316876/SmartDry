@@ -3,6 +3,13 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <!-- NUEVO: Solo visible con rol de administrador confirmado. -->
+    <item
+        android:id="@+id/gestionarUsuarios"
+        android:title="@string/gestionar_usuarios"
+        android:visible="false"
+        app:showAsAction="never"/>
+
     <item
         android:id="@+id/acercaDe"
         android:title="@string/acerca_de"
