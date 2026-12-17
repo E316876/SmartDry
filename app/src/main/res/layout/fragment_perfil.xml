@@ -1,91 +1,180 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:background="@color/smart_bg"
-    android:padding="20dp">
+    android:fillViewport="true">
 
-    <!-- 标题 -->
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/perfil_titulo"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:textColor="@android:color/black"/>
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/perfil_subtitulo"
-        android:textSize="14sp"
-        android:textColor="#8899B1"
-        android:layout_marginTop="4dp"/>
-
-    <!-- 用户信息卡片 -->
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        app:cardCornerRadius="18dp"
-        app:cardElevation="0dp"
-        app:cardBackgroundColor="@android:color/white">
-
-        <LinearLayout
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:padding="24dp">
+            android:text="@string/perfil_titulo"
+            android:textColor="@color/smart_text"
+            android:textSize="28sp"
+            android:textStyle="bold" />
 
-            <!-- Firebase 用户头像 -->
-            <com.android.volley.toolbox.NetworkImageView
-                android:id="@+id/fotoUsuario"
-                android:layout_width="82dp"
-                android:layout_height="82dp"
-                android:src="@android:drawable/sym_def_app_icon"
-                android:contentDescription="Foto de usuario" />
-            <!-- Firebase 用户名 -->
-            <TextView
-                android:id="@+id/nombreUsuario"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="@string/perfil_usuario"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:textColor="#243653"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/perfil_subtitulo"
+            android:textColor="@color/smart_gray"
+            android:textSize="14sp" />
 
-            <!-- Firebase 邮箱 -->
-            <TextView
-                android:id="@+id/correoUsuario"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="@string/perfil_email"
-                android:textSize="13sp"
-                android:textColor="#8899B1"/>
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/botonEditarPerfil"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="Editar perfil"
-                android:textAllCaps="false"
-                android:backgroundTint="@color/smart_blue" />
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/botonCambiarPassword"
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Restablecer contraseña"
-                android:textAllCaps="false" />
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="18dp">
 
-        </LinearLayout>
+                <TextView
+                    android:id="@+id/inicialUsuario"
+                    android:layout_width="82dp"
+                    android:layout_height="82dp"
+                    android:background="@drawable/perfil_avatar"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:textColor="@color/smart_blue"
+                    android:textSize="42sp"
+                    android:textStyle="bold" />
 
-    </com.google.android.material.card.MaterialCardView>
+                <TextView
+                    android:id="@+id/nombreUsuario"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:textColor="@color/smart_text"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
 
-</LinearLayout>
+                <TextView
+                    android:id="@+id/correoUsuario"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:textColor="@color/smart_gray"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/estadoPerfil"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:gravity="center"
+                    android:textColor="@color/smart_text"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="8dp">
+
+            <Button
+                android:id="@+id/botonEditarPerfil"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:drawableEnd="@drawable/perfil_chevron"
+                android:text="@string/perfil_cuenta"
+                android:textAllCaps="false"
+                android:textColor="@color/smart_text"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/botonDispositivos"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:drawableEnd="@drawable/perfil_chevron"
+                android:text="@string/perfil_dispositivos"
+                android:textAllCaps="false"
+                android:textColor="@color/smart_text"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/botonCambiarPassword"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:drawableEnd="@drawable/perfil_chevron"
+                android:text="@string/perfil_configuracion"
+                android:textAllCaps="false"
+                android:textColor="@color/smart_text"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/botonNotificaciones"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:drawableEnd="@drawable/perfil_chevron"
+                android:text="@string/perfil_notificaciones"
+                android:textAllCaps="false"
+                android:textColor="@color/smart_text"
+                android:textSize="16sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp">
+
+            <Button
+                android:id="@+id/botonCerrarSesion"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:text="@string/perfil_cerrar_sesion"
+                android:textAllCaps="false"
+                android:textColor="#D63849"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

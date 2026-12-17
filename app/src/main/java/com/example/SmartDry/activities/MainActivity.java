@@ -79,6 +79,12 @@ public class MainActivity extends AppCompatActivity {
 
         // FloatingActionButton
         FloatingActionButton fab = findViewById(R.id.fab);
+        viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                fab.setVisibility(position == 2 ? View.GONE : View.VISIBLE);
+            }
+        });
 
         fab.setOnClickListener(new View.OnClickListener() {
             @Override

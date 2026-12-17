@@ -2,9 +2,12 @@ package com.example.SmartDry.fragments;
 
 
 import android.app.AlertDialog;
-import android.graphics.Bitmap;
+import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,25 +18,30 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.collection.LruCache;
 import androidx.fragment.app.Fragment;
-
-import com.android.volley.RequestQueue;
-import com.android.volley.toolbox.ImageLoader;
-import com.android.volley.toolbox.NetworkImageView;
-import com.android.volley.toolbox.Volley;
+import androidx.viewpager2.widget.ViewPager2;
 
 import com.example.SmartDry.R;
+import com.example.SmartDry.activities.LoginActivity;
+import com.firebase.ui.auth.AuthUI;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserInfo;
-import com.google.firebase.auth.UserProfileChangeRequest;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.SetOptions;
+import com.google.firebase.firestore.Source;
+
+import java.util.Collections;
+import java.util.Locale;
 
 public class PerfilFragment extends Fragment {
 
-    private NetworkImageView fotoUsuario;
-    private TextView nombreUsuario, correoUsuario;
-    private ImageLoader lectorImagenes;
+    private TextView inicialUsuario, nombreUsuario, correoUsuario, estadoPerfil;
+    private Button botonEditar, botonPassword;
+    private AlertDialog dialogoEdicion;
+    private final FirebaseAuth.AuthStateListener cambiosSesion =
+            auth -> cargarPerfil(auth.getCurrentUser());
 
     @Nullable
     @Override
@@ -45,48 +53,63 @@ public class PerfilFragment extends Fragment {
         View view = inflater.inflate(
                 R.layout.fragment_perfil, container, false);
 
-        fotoUsuario = view.findViewById(R.id.fotoUsuario);
+        inicialUsuario = view.findViewById(R.id.inicialUsuario);
         nombreUsuario = view.findViewById(R.id.nombreUsuario);
         correoUsuario = view.findViewById(R.id.correoUsuario);
+        estadoPerfil = view.findViewById(R.id.estadoPerfil);
 
-        Button botonEditar =
-                view.findViewById(R.id.botonEditarPerfil);
+        botonEditar = view.findViewById(R.id.botonEditarPerfil);
+        botonPassword = view.findViewById(R.id.botonCambiarPassword);
 
-        Button botonPassword =
-                view.findViewById(R.id.botonCambiarPassword);
+        botonEditar.setEnabled(false);
+        botonPassword.setEnabled(false);
+        view.findViewById(R.id.botonDispositivos).setOnClickListener(v -> {
+            ViewPager2 paginas = requireActivity().findViewById(R.id.viewpager);
+            paginas.setCurrentItem(0);
+        });
+        view.findViewById(R.id.botonNotificaciones)
+                .setOnClickListener(v -> abrirNotificaciones());
+        view.findViewById(R.id.botonCerrarSesion)
+                .setOnClickListener(v -> cerrarSesion(v));
+        return view;
+    }
 
-        // Inicializar Volley para mostrar la foto
-        RequestQueue colaPeticiones =
-                Volley.newRequestQueue(requireContext());
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        FirebaseAuth.getInstance().addAuthStateListener(cambiosSesion);
+    }
 
-        lectorImagenes = new ImageLoader(
-                colaPeticiones,
-                new ImageLoader.ImageCache() {
+    @Override
+    public void onDestroyView() {
+        FirebaseAuth.getInstance().removeAuthStateListener(cambiosSesion);
+        if (dialogoEdicion != null) {
+            dialogoEdicion.dismiss();
+        }
+        super.onDestroyView();
+    }
 
-                    private final LruCache<String, Bitmap> cache =
-                            new LruCache<>(10);
+    private DocumentReference documentoPerfil(FirebaseUser usuario) {
+        return FirebaseFirestore.getInstance().collection("usuarios").document(usuario.getUid());
+    }
 
-                    @Override
-                    public void putBitmap(String url, Bitmap bitmap) {
-                        cache.put(url, bitmap);
-                    }
+    private boolean esSesionActual(FirebaseUser usuario) {
+        FirebaseUser actual = FirebaseAuth.getInstance().getCurrentUser();
+        return actual != null && actual.getUid().equals(usuario.getUid());
+    }
 
-                    @Override
-                    public Bitmap getBitmap(String url) {
-                        return cache.get(url);
-                    }
-                });
-
-        // Mostrar los datos actuales
-        mostrarUsuario();
-
-        // Editar nombre
-        botonEditar.setOnClickListener(v ->
-                mostrarDialogoEditarPerfil());
-
-        // Mostrar esta opción solo si tiene contraseña Firebase
-        FirebaseUser usuario =
-                FirebaseAuth.getInstance().getCurrentUser();
+    private void cargarPerfil(@Nullable FirebaseUser usuario) {
+        View vista = getView();
+        if (vista == null) {
+            return;
+        }
+        if (dialogoEdicion != null) {
+            dialogoEdicion.dismiss();
+        }
+        botonEditar.setEnabled(false);
+        botonEditar.setText(R.string.perfil_cuenta);
+        correoUsuario.setText(usuario == null ? null : usuario.getEmail());
+        actualizarIdentidad(usuario == null ? null : usuario.getDisplayName());
 
         boolean tienePassword = false;
 
@@ -99,66 +122,107 @@ public class PerfilFragment extends Fragment {
             }
         }
 
-        botonPassword.setVisibility(
-                tienePassword ? View.VISIBLE : View.GONE);
-
-        botonPassword.setOnClickListener(v ->
-                confirmarRestablecerPassword());
-
-        return view;
-    }
-
-    // Mostrar datos de Firebase Authentication
-    private void mostrarUsuario() {
-
-        FirebaseUser usuario =
-                FirebaseAuth.getInstance().getCurrentUser();
+        botonPassword.setEnabled(usuario != null);
+        boolean permiteRestablecer = tienePassword;
+        botonPassword.setOnClickListener(v -> {
+            if (permiteRestablecer) {
+                confirmarRestablecerPassword();
+            } else {
+                new AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.perfil_configuracion)
+                        .setMessage(R.string.perfil_configuracion_proveedor)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show();
+            }
+        });
 
         if (usuario == null) {
-            nombreUsuario.setText("Usuario no identificado");
-            correoUsuario.setText("");
+            mostrarEstado(R.string.perfil_sin_sesion);
             return;
         }
 
-        String nombre = usuario.getDisplayName();
-
-        if (nombre == null || nombre.trim().isEmpty()) {
-            nombre = "Usuario SmartDry";
-        }
-
-        nombreUsuario.setText(nombre);
-        correoUsuario.setText(
-                usuario.getEmail() != null
-                        ? usuario.getEmail() : "");
-
-        Uri urlImagen = usuario.getPhotoUrl();
-
-        if (urlImagen != null) {
-            fotoUsuario.setImageUrl(
-                    urlImagen.toString(), lectorImagenes);
-        } else {
-            fotoUsuario.setImageUrl("", lectorImagenes);
-        }
+        mostrarEstado(R.string.perfil_cargando);
+        documentoPerfil(usuario).get(Source.SERVER)
+                .addOnSuccessListener(documento -> {
+                    if (getView() != vista || !esSesionActual(usuario)) {
+                        return;
+                    }
+                    Object nombreGuardado = documento.get("displayName");
+                    String nombre = nombreGuardado instanceof String
+                            ? (String) nombreGuardado : usuario.getDisplayName();
+                    mostrarNombre(usuario, nombre);
+                })
+                .addOnFailureListener(error -> {
+                    Log.w("SmartDry", "Error al cargar el perfil", error);
+                    if (getView() != vista || !esSesionActual(usuario)) {
+                        return;
+                    }
+                    mostrarEstado(R.string.perfil_error_lectura);
+                    botonEditar.setText(R.string.perfil_reintentar);
+                    botonEditar.setOnClickListener(v -> cargarPerfil(
+                            FirebaseAuth.getInstance().getCurrentUser()));
+                    botonEditar.setEnabled(true);
+                });
     }
 
-    // Abrir ventana de edición
-    private void mostrarDialogoEditarPerfil() {
+    private void mostrarNombre(FirebaseUser usuario, @Nullable String nombre) {
+        actualizarIdentidad(nombre);
+        estadoPerfil.setVisibility(View.GONE);
+        botonEditar.setOnClickListener(v -> mostrarDialogoEditarPerfil(usuario, nombre));
+        botonEditar.setEnabled(true);
+    }
 
-        FirebaseUser usuario =
-                FirebaseAuth.getInstance().getCurrentUser();
+    private void actualizarIdentidad(@Nullable String nombre) {
+        String visible = nombre == null || nombre.trim().isEmpty()
+                ? getString(R.string.perfil_usuario) : nombre.trim();
+        nombreUsuario.setText(visible);
+        int finInicial = visible.offsetByCodePoints(0, 1);
+        inicialUsuario.setText(visible.substring(0, finInicial).toUpperCase(Locale.getDefault()));
+    }
 
-        if (usuario == null) {
-            Toast.makeText(
-                    requireContext(),
-                    "No hay usuario autenticado",
-                    Toast.LENGTH_SHORT).show();
+    private void mostrarEstado(int mensaje) {
+        estadoPerfil.setText(mensaje);
+        estadoPerfil.setVisibility(View.VISIBLE);
+    }
+
+    private void abrirNotificaciones() {
+        String paquete = requireContext().getPackageName();
+        Intent destino = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, paquete)
+                : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.fromParts("package", paquete, null));
+        startActivity(destino);
+    }
+
+    private void cerrarSesion(View boton) {
+        boton.setEnabled(false);
+        AuthUI.getInstance().signOut(requireContext()).addOnCompleteListener(tarea -> {
+            if (getView() == null || !boton.isAttachedToWindow()) {
+                return;
+            }
+            if (!tarea.isSuccessful() && FirebaseAuth.getInstance().getCurrentUser() != null) {
+                boton.setEnabled(true);
+                Toast.makeText(requireContext(), R.string.perfil_error_salida,
+                        Toast.LENGTH_LONG).show();
+                return;
+            }
+            Intent login = new Intent(requireContext(), LoginActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(login);
+        });
+    }
+
+    private void mostrarDialogoEditarPerfil(FirebaseUser usuario, @Nullable String nombre) {
+        if (!esSesionActual(usuario)) {
+            cargarPerfil(FirebaseAuth.getInstance().getCurrentUser());
             return;
         }
 
         EditText editNombre = new EditText(requireContext());
-        editNombre.setHint("Nombre de usuario");
+        editNombre.setHint(R.string.perfil_nombre);
         editNombre.setSingleLine(true);
-        editNombre.setText(usuario.getDisplayName());
+        editNombre.setText(nombre);
 
         int padding = (int) (24 *
                 getResources().getDisplayMetrics().density);
@@ -174,12 +238,18 @@ public class PerfilFragment extends Fragment {
 
         AlertDialog dialog =
                 new AlertDialog.Builder(requireContext())
-                        .setTitle("Editar perfil")
+                        .setTitle(R.string.perfil_editar)
                         .setView(layout)
                         .setNegativeButton("Cancelar", null)
                         .setPositiveButton("Guardar", null)
                         .create();
 
+        dialogoEdicion = dialog;
+        dialog.setOnDismissListener(ignored -> {
+            if (dialogoEdicion == dialog) {
+                dialogoEdicion = null;
+            }
+        });
         dialog.setOnShowListener(ignored -> {
 
             Button guardar =
@@ -191,47 +261,55 @@ public class PerfilFragment extends Fragment {
                         editNombre.getText().toString().trim();
 
                 if (nuevoNombre.isEmpty()) {
-                    editNombre.setError("Introduce tu nombre");
+                    editNombre.setError(getString(R.string.perfil_nombre_obligatorio));
                     return;
                 }
 
-                guardar.setEnabled(false);
-
-                // Actualizar Firebase Authentication
-                UserProfileChangeRequest cambios =
-                        new UserProfileChangeRequest.Builder()
-                                .setDisplayName(nuevoNombre)
-                                .build();
-
-                usuario.updateProfile(cambios)
-                        .addOnSuccessListener(unused -> {
-
-                            if (isAdded()) {
-                                mostrarUsuario();
-
-                                Toast.makeText(
-                                        requireContext(),
-                                        "Perfil actualizado",
-                                        Toast.LENGTH_SHORT).show();
-                            }
-
-                            dialog.dismiss();
-                        })
-                        .addOnFailureListener(e -> {
-
-                            guardar.setEnabled(true);
-
-                            if (isAdded()) {
-                                Toast.makeText(
-                                        requireContext(),
-                                        "Error: " + e.getMessage(),
-                                        Toast.LENGTH_LONG).show();
-                            }
-                        });
+                if (!esSesionActual(usuario)) {
+                    cargarPerfil(FirebaseAuth.getInstance().getCurrentUser());
+                    return;
+                }
+                guardarPerfil(usuario, nuevoNombre, dialog, editNombre, guardar);
             });
         });
 
         dialog.show();
+    }
+
+    private void guardarPerfil(FirebaseUser usuario, String nombre, AlertDialog dialog,
+                               EditText editNombre, Button guardar) {
+        Button cancelar = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
+        guardar.setEnabled(false);
+        cancelar.setEnabled(false);
+        editNombre.setEnabled(false);
+        editNombre.setError(null);
+        dialog.setCancelable(false);
+
+        DocumentReference documento = documentoPerfil(usuario);
+        documento.getFirestore().runTransaction(transaccion -> {
+                    transaccion.set(documento, Collections.singletonMap("displayName", nombre),
+                            SetOptions.merge());
+                    return null;
+                })
+                .addOnSuccessListener(unused -> {
+                    if (dialogoEdicion == dialog && getView() != null && esSesionActual(usuario)) {
+                        mostrarNombre(usuario, nombre);
+                        dialog.dismiss();
+                        Toast.makeText(requireContext(), R.string.perfil_guardado,
+                                Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .addOnFailureListener(error -> {
+                    Log.w("SmartDry", "Error al guardar el perfil", error);
+                    if (dialogoEdicion == dialog && getView() != null && esSesionActual(usuario)) {
+                        dialog.setCancelable(true);
+                        cancelar.setEnabled(true);
+                        guardar.setEnabled(true);
+                        editNombre.setEnabled(true);
+                        editNombre.requestFocus();
+                        editNombre.setError(getString(R.string.perfil_error_guardado));
+                    }
+                });
     }
 
     // Confirmar el envío de un correo de restablecimiento
@@ -270,7 +348,7 @@ public class PerfilFragment extends Fragment {
                                 if (isAdded()) {
                                     Toast.makeText(
                                             requireContext(),
-                                            "Error: " + e.getMessage(),
+                                            R.string.perfil_error_password,
                                             Toast.LENGTH_LONG).show();
                                 }
                             });
