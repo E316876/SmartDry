@@ -32,9 +32,25 @@
     <string name="facebook_client_token" translatable="false">0cdb8f4bd10662eccac476fbdf4efa66</string>
     <!-- Perfil -->
     <string name="perfil_titulo">Mi perfil</string>
-    <string name="perfil_subtitulo">Tu cuenta y tus datos</string>
+    <string name="perfil_subtitulo">Tu cuenta y dispositivos</string>
+    <string name="perfil_cuenta">Información de la cuenta</string>
+    <string name="perfil_dispositivos">Mis dispositivos</string>
+    <string name="perfil_configuracion">Configuración</string>
+    <string name="perfil_configuracion_proveedor">Gestiona tu contraseña con tu proveedor de inicio de sesión.</string>
+    <string name="perfil_notificaciones">Notificaciones</string>
+    <string name="perfil_cerrar_sesion">Cerrar sesión</string>
+    <string name="perfil_error_salida">No se pudo cerrar la sesión. Inténtalo de nuevo.</string>
     <string name="perfil_usuario">Usuario SmartDry</string>
-    <string name="perfil_email">usuario@correo.com</string>
+    <string name="perfil_editar">Editar perfil</string>
+    <string name="perfil_nombre">Nombre de usuario</string>
+    <string name="perfil_cargando">Cargando el perfil…</string>
+    <string name="perfil_sin_sesion">Inicia sesión para ver tu perfil.</string>
+    <string name="perfil_error_lectura">No se pudo cargar el perfil.</string>
+    <string name="perfil_reintentar">Reintentar</string>
+    <string name="perfil_nombre_obligatorio">Introduce tu nombre.</string>
+    <string name="perfil_guardado">Perfil actualizado.</string>
+    <string name="perfil_error_guardado">No se pudo guardar el perfil. Inténtalo de nuevo.</string>
+    <string name="perfil_error_password">No se pudo enviar el correo de restablecimiento.</string>
     <!-- Control -->
     <string name="control_titulo">Control remoto</string>
     <string name="control_subtitulo">Sube y baja tu tendedero</string>
